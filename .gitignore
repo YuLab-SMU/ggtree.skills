@@ -19,3 +19,7 @@ examples/results/**/audit.json
 .Renviron
 .env
 .env.*
+
+# Locally reconstructed upstream materials and retrieval logs
+/sources/raw/
+/sources/.work/

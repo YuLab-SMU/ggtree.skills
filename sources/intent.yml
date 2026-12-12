@@ -1,0 +1,16 @@
+question: Which tree, panel, placement and coordinate claims are supported by ggtree methods and tested R implementations?
+years: [2012, 2026]
+scope: targeted methods collection
+selection:
+  - Start with package citations for ggtree, treeio, ggtreeExtra and aplot.
+  - Cross-check PubMed titles for ggtree, ggtreeExtra, treeio and ggtreeSpace.
+  - Include the original jplace specification and the placement uncertainty study.
+  - Track software-only and book chapters separately from journal papers.
+exclude:
+  - Applications that use ggtree without introducing a relevant method
+  - Duplicate preprints and unverified figure claims
+deduplicate: lowercase DOI
+evidence:
+  - Keep local access and review scope distinct from redistribution rights.
+  - Recheck the package version and a synthetic example when a paper informs a runtime rule.
+  - Reassess the paper and its supplements before extending a claim to another panel.

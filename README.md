@@ -2,7 +2,7 @@
 
 [中文使用说明](README.zh-CN.md) · [Skills](skills/) · [Example inputs](examples/) · [Evaluation protocol](benchmark/PROTOCOL.md)
 
-Four Agent Skills and an experimental Model Context Protocol (MCP) server for working with phylogenetic trees in R. The tools check sample IDs, verify the alignment of external tracks, and report uncertainty in phylogenetic placements.
+Six Agent Skills and an experimental Model Context Protocol (MCP) server for working with phylogenetic trees in R. The tools check sample IDs, verify the alignment of external tracks, and report uncertainty in phylogenetic placements.
 
 A tree and a measurement table can both have six entries and still disagree. In the [mismatch example](examples/mismatch.json), the table contains X instead of D. The renderer reports both IDs, returns a nonzero exit status and produces no figure. [See the error report](examples/results/mismatch-error.json).
 
@@ -15,12 +15,25 @@ A tree and a measurement table can both have six entries and still disagree. In 
 
 | Skill | When to use it |
 | --- | --- |
+| [ggtree-docs](skills/ggtree-docs/SKILL.md) | Verify a function or error with current Context7 documentation and the installed R version. |
+| [ggtree-papers](skills/ggtree-papers/SKILL.md) | Trace a methods claim to a paper, panel or book chapter. |
 | [treeio-ingest](skills/treeio-ingest/SKILL.md) | Read annotated trees, inspect jplace candidates and report filtering decisions. |
 | [ggtree-extra-multiomics](skills/ggtree-extra-multiomics/SKILL.md) | Match measurements to tips and check row or angular spacing, including the circular seam. |
 | [ggtreespace-pathology](skills/ggtreespace-pathology/SKILL.md) | Overlay an independently supplied clone tree on a registered image. Separate observed locations from estimated internal positions. [Synthetic grid example](examples/results/overlay.png). |
 | [ggtree-method-review](skills/ggtree-method-review/SKILL.md) | Review claims about rooting, branch lengths, lineage and uncertainty in a figure or caption. |
 
 Clone this repository and open its root in a client that supports [Agent Skills](https://agentskills.io/specification). The project directories `.agents/skills` and `.claude/skills` link to `skills/`. If your client does not follow symlinks, copy the desired skill directory into its project skills folder. Each skill includes evaluation prompts and expected outcomes in `evals/evals.json`.
+
+## Check a claim
+
+For a current API question, start with [Context7 and local R](skills/ggtree-docs/references/routes.md).
+For a methods question, start with the [reading index](skills/ggtree-papers/references/index.md).
+The [source guide](sources/README.md) explains how to retrieve current files or
+rebuild a versioned comparison. The reference collection is optional.
+
+Try asking whether `get.placements(by="best")` selects the highest LWR.
+The [two-edge example](skills/ggtree-papers/references/placement.md) connects
+a paper, an R method and a reproducible counterexample.
 
 ## Try the R examples
 

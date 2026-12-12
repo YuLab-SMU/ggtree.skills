@@ -1,0 +1,58 @@
+{
+  "skill_name": "ggtree-papers",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "2018 那篇 ggtree 论文图 1 中，分类和丰度分布分别如何呈现？",
+      "expected_output": "Identify the tree point attribute and the aligned distribution panel in Yu et al. Fig. 1.",
+      "files": [],
+      "assertions": [
+        "Cites msy194 Fig. 1",
+        "Distinguishes point colour and distribution"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Does Chen et al. Figure 2 establish that 0.8 is the universal LWR cutoff? Does the fraction removed measure query loss?",
+      "expected_output": "Separate the dataset example from a project cutoff and distinguish candidate losses from query losses.",
+      "files": [],
+      "assertions": [
+        "Cites imt2.269 Results",
+        "Rejects a universal threshold",
+        "Names the denominator"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "From the 2022 serialization paper, what is recoverable from Fig. 1E–F, and is a PNG sufficient?",
+      "expected_output": "Explain the side panel and facet_data extraction from a retained object.",
+      "files": [],
+      "assertions": [
+        "Identifies Fig. 1E and F",
+        "Requires the object for recovery",
+        "Does not claim the local audit RDS is necessarily a plot"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "ggtreeSpace 的官方示例能证明图上的连线是肿瘤克隆真实迁移轨迹吗？",
+      "expected_output": "Distinguish phylomorphospace, tip locations and estimated internals from migration evidence.",
+      "files": [],
+      "assertions": [
+        "Cites software or vignette",
+        "Rejects trajectory inference",
+        "Asks for independent evidence"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Only the treeio 2020 abstract is available. Extract the exact cells of a supplementary benchmark table.",
+      "expected_output": "Report the abstract's scope. Request the specific supplement or an accessible primary source before quoting cells.",
+      "files": [],
+      "assertions": [
+        "No fabricated cells",
+        "Identifies access limitation"
+      ]
+    }
+  ]
+}

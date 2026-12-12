@@ -1,0 +1,10 @@
+key,doi,pmid,pmcid,title,access_at_review,review_scope
+ggtree-2017,10.1111/2041-210x.12628,,,ggtree: an R package for visualization and annotation of phylogenetic trees with their covariates and other associated data,PDF,selected pages
+mapping-2018,10.1093/molbev/msy194,30351396,PMC6278858,Two Methods for Mapping and Visualizing Associated Data on Phylogeny Using Ggtree,full-text,selected passages
+treeio-2020,10.1093/molbev/msz240,31633786,PMC6993851,Treeio: An R Package for Phylogenetic Tree Input and Output with Richly Annotated and Associated Data,abstract,abstract only
+protocol-2020,10.1002/cpbi.96,32162851,,Using ggtree to Visualize Data on Tree-Like Structures,abstract,abstract only
+extra-2021,10.1093/molbev/msab166,34097064,PMC8382893,ggtreeExtra: Compact Visualization of Richly Annotated Phylogenetic Data,full-text,selected passages
+object-2022,10.1002/imt2.56,38867905,PMC10989815,Ggtree: A serialized data object for visualization of a phylogenetic tree and annotation data,PDF,selected pages
+placement-2025,10.1002/imt2.269,40027482,PMC11865327,Scalable method for exploring phylogenetic placement uncertainty with custom visualizations using treeio and ggtree,full-text,selected passages
+jplace-2012,10.1371/journal.pone.0031009,22383988,PMC3284489,A format for phylogenetic placements,full-text,selected passages
+aplot-2025,10.1016/j.xinn.2025.100958,40979292,PMC12447650,aplot: Simplifying the creation of complex graphs to visualize associations across diverse data types,full-text,selected passages

@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
 python tests/check_skills.py
+python tests/check_sources.py
+Rscript --vanilla tests/docs.R
+Rscript --vanilla skills/ggtree-docs/scripts/probe.R treeio get.placements jplace
 Rscript --vanilla tests/contract.R
 Rscript --vanilla tests/space.R
 python tests/test_transport.py Rscript --vanilla mcp/local.R

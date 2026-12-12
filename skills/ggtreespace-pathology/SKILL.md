@@ -2,10 +2,16 @@
 name: ggtreespace-pathology
 description: Overlay an independently supplied clone tree and registered locations on an authorized tissue image with ggtreeSpace. Use to check spatial coordinates and distinguish observed tips from estimated internal positions. 空间病理克隆叠加、图像配准与解释限制。
 metadata:
-  version: "0.1"
+  version: "0.2"
 ---
 
 # Overlay a supplied clone tree
+
+For API details, use `ggtree-docs` or check Context7 against local R.
+In 1.6.0, tip-only inputs to `make_ts_data` trigger `fastAnc` estimation.
+The coordinate columns are assigned by position. Reorder before the call
+and compare the returned tip coordinates by ID. See `ggtree-papers` for
+the distinction between phylomorphospace and this project's image overlay.
 
 Requires R with ggtreeSpace, ggtree, ggplot2, ape and png.
 

@@ -14,3 +14,7 @@ fails(overlay_clones(tree,pts,grid,"v1","expression_only"),"INDEPENDENT_TREE_REQ
 fails(overlay_clones(tree,transform(pts,y=y+60),grid,"v1","independent"),"PIXEL_BOUNDS")
 fails(overlay_clones(tree,pts[-1,],grid,"v1","independent"),"CLONE_COVERAGE")
 cat("Spatial checks passed\n")
+shuffled <- overlay_clones(tree,pts[c(2,4,3,1),],grid,"synthetic-grid-v1","independent")
+stopifnot(identical(ans$observed,shuffled$observed),
+          isTRUE(all.equal(ans$estimated,shuffled$estimated)))
+cat("Spatial tip permutation preserved observed and modeled coordinates\n")

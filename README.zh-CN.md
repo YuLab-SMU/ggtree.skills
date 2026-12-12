@@ -2,7 +2,7 @@
 
 [English](README.md) · 中文
 
-这个开发仓库提供四个 Agent Skills 和两个 MCP 接入方式，用于检查树图的样本对应关系、置入不确定性与空间坐标。仓库中的数据均为合成示例，尚无正式 Release。
+这个开发仓库提供六个 Agent Skills 和两个 MCP 接入方式，用于检查树图的样本对应关系、置入不确定性与空间坐标。绘图与计算示例使用合成数据，尚无正式 Release。
 
 **合成示例**　[矩形图](examples/results/rectangular/tree.png) · [环形图](examples/results/placements/tree.png) · [置入输入](examples/placements.json) · [空间合成网格](examples/results/overlay.png) · [等行数错配回执](examples/results/mismatch-error.json)
 
@@ -12,12 +12,29 @@
 
 | 场景 | 技能 | 必须交付 |
 |---|---|---|
+| 查当前 API、排查版本差异 | [ggtree-docs](skills/ggtree-docs/SKILL.md) | Context7 来源、实际返回版本、本机 R 核验 |
+| 核对论文方法、图表及结论 | [ggtree-papers](skills/ggtree-papers/SKILL.md) | DOI、章节或图号、证据范围 |
 | 导入带注释的树和置入结果 | [treeio-ingest](skills/treeio-ingest/SKILL.md) | 来源、原对象、候选边、筛选损失与权重 |
 | 矩形或环形多轨对齐 | [ggtree-extra-multiomics](skills/ggtree-extra-multiomics/SKILL.md) | 双向覆盖率、布局坐标、色块核验 |
 | 在已配准图像上叠加独立克隆树 | [ggtreespace-pathology](skills/ggtreespace-pathology/SKILL.md) | 坐标变换、观测点与估计点分列 |
 | 核对图注中的生物学推断 | [ggtree-method-review](skills/ggtree-method-review/SKILL.md) | 可支持结论、暂缓主张、补证要求 |
 
 以本目录为项目根。项目级 `.agents/skills` 与 `.claude/skills` 都指向 `skills/`，未写入用户全局目录。支持符号链接的工作台可按项目发现。若客户端不认链接，复制单个技能目录到相应项目位置。宿主实际触发行为仍需分平台实测。
+
+## 怎样核实一个结论
+
+例如，`get.placements(by="best")` 一定返回最大 LWR 吗？
+
+1. 用 [ggtree-docs](skills/ggtree-docs/references/routes.md) 通过宿主的 Context7 工具查具体函数。记录它实际返回的版本。若只返回当前文档，就用目标环境中的 R 方法核对。
+2. 查[论文导读](skills/ggtree-papers/references/placement.md)，区分论文示例中的筛选规则与软件默认行为。再看[逐边对照](benchmark/treeio-check.csv)。本机 treeio 1.34.0 对 q1 返回边 0，按最大 LWR 选出边 3。
+3. 需要复现时再按[资料说明](sources/README.md)获取指定版本。日常查询无需下载整个资料库。
+
+```sh
+Rscript --vanilla skills/ggtree-docs/scripts/probe.R treeio get.placements jplace
+python3 sources/corpus.py live treeio R/jplace.R
+```
+
+[文献清单](sources/papers.csv)覆盖 9 篇论文。整理时取得 7 篇全文，另 2 篇只核对到摘要。[源码和书籍清单](sources/inventory.csv)区分开发版、发布版和两版专著。公开仓库保留原创导读、来源、校验值和重建工具。原文、图表及下载日志留在本地。
 
 ## 先跑一个合成样例
 

@@ -4,9 +4,10 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root=Path(__file__).resolve().parents[1]
+skills=list((root/"skills").glob("*/SKILL.md"))
 for host in ("claude","codex"):
     info={"name":"ggtree-skills-preview","version":"0.1.0",
-          "description":"Audit annotated trees, sample tracks, placement uncertainty and spatial overlays in R."}
+          "description":"Check ggtree papers, live R documentation, sample tracks, placements and spatial overlays."}
     if host=="codex":
         info["skills"]="./skills/"
     dest=root/"distribution"/(host+"-skills-preview.zip")
@@ -14,8 +15,11 @@ for host in ("claude","codex"):
         z.writestr("."+host+"-plugin/plugin.json",json.dumps(info,indent=2)+"\n")
         for f in sorted((root/"skills").rglob("*")):
             if f.is_file() and (f.name=="SKILL.md" or f.parent.name=="scripts" and f.suffix==".R" or
+                                f.parent.name=="references" and f.suffix==".md" or
                                 host=="codex" and f.name=="openai.yaml"):
                 z.write(f,f.relative_to(root))
     with ZipFile(dest) as z:
-        assert not z.testzip() and len([n for n in z.namelist() if n.endswith("/SKILL.md")])==4
+        assert not z.testzip() and len([n for n in z.namelist() if n.endswith("/SKILL.md")])==len(skills)
+        assert {"skills/ggtree-papers/references/index.md", "skills/ggtree-docs/references/routes.md",
+                "skills/ggtree-docs/scripts/probe.R"} <= set(z.namelist())
         print(dest.name,len(z.namelist()),"files")

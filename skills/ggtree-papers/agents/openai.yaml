@@ -1,0 +1,4 @@
+interface:
+  display_name: "ggtree Papers"
+  short_description: "Trace ggtree methods to papers and figures"
+  default_prompt: "Use $ggtree-papers to locate the evidence behind a ggtree method and distinguish it from a project policy."

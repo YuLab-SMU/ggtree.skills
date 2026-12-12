@@ -1,0 +1,578 @@
+[
+  {
+    "file": "aplot-906d4ce0c00aa9dd402b59d5379e99ad5cbcec34.tar.gz",
+    "url": "https://codeload.github.com/YuLab-SMU/aplot/tar.gz/906d4ce0c00aa9dd402b59d5379e99ad5cbcec34",
+    "kind": "upstream",
+    "target": "aplot",
+    "commit": "906d4ce0c00aa9dd402b59d5379e99ad5cbcec34",
+    "sha256": "de444a1889e9a09545d81174004182ee6d223e4d26dfce1fa2bb42fb63070510"
+  },
+  {
+    "file": "ggtree-6a73ebde0862848d2468b67259ac8ccda0d2b5ee.tar.gz",
+    "url": "https://codeload.github.com/YuLab-SMU/ggtree/tar.gz/6a73ebde0862848d2468b67259ac8ccda0d2b5ee",
+    "kind": "upstream",
+    "target": "ggtree",
+    "commit": "6a73ebde0862848d2468b67259ac8ccda0d2b5ee",
+    "sha256": "68f099be8b1dee24bf1eaf94757cfa98fa54bce12142cf3069fd892accd82e08"
+  },
+  {
+    "file": "ggtreeDendro-69e1b137bdc8cb5140370fd76767cfe420c5fa3e.tar.gz",
+    "url": "https://codeload.github.com/YuLab-SMU/ggtreeDendro/tar.gz/69e1b137bdc8cb5140370fd76767cfe420c5fa3e",
+    "kind": "upstream",
+    "target": "ggtreeDendro",
+    "commit": "69e1b137bdc8cb5140370fd76767cfe420c5fa3e",
+    "sha256": "7b9028ee0a47391cc2a087cca99e179ee593f551343053d6543de3d6d2e791e3"
+  },
+  {
+    "file": "ggtreeExtra-b353b67109d84f344f63b5607567357a5c1a58e2.tar.gz",
+    "url": "https://codeload.github.com/YuLab-SMU/ggtreeExtra/tar.gz/b353b67109d84f344f63b5607567357a5c1a58e2",
+    "kind": "upstream",
+    "target": "ggtreeExtra",
+    "commit": "b353b67109d84f344f63b5607567357a5c1a58e2",
+    "sha256": "8495eda01d27f333330c1336c6fbd28b5c3684c6ceaf979c5f3f9d4c028e3c52"
+  },
+  {
+    "file": "ggtreeSpace-d66fbb40ae3346a842c361ea71e9939e56da4d81.tar.gz",
+    "url": "https://codeload.github.com/YuLab-SMU/ggtreeSpace/tar.gz/d66fbb40ae3346a842c361ea71e9939e56da4d81",
+    "kind": "upstream",
+    "target": "ggtreeSpace",
+    "commit": "d66fbb40ae3346a842c361ea71e9939e56da4d81",
+    "sha256": "f4eb458b524fa7c0b44212fa93eb8e810f78c7c0097e023620d14e70876e026b"
+  },
+  {
+    "file": "tidytree-dfeb955e7ad8065f107ff90c2778620892c3affa.tar.gz",
+    "url": "https://codeload.github.com/YuLab-SMU/tidytree/tar.gz/dfeb955e7ad8065f107ff90c2778620892c3affa",
+    "kind": "upstream",
+    "target": "tidytree",
+    "commit": "dfeb955e7ad8065f107ff90c2778620892c3affa",
+    "sha256": "d8d8e8e562aaccd59de762f248343c704833d9faea1a695cd13bde7ee71998cd"
+  },
+  {
+    "file": "treedata-book-2ed--00_author.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/00_author.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/00_author.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "0fc56c0d1e673f98aa2c932062198ebed81af4636c2523e897dcd77ba9fbce1b"
+  },
+  {
+    "file": "treedata-book-2ed--01_trees_and_tree_like_structures.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/01_trees_and_tree_like_structures.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/01_trees_and_tree_like_structures.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "d0d49d1784f62ac9dab9384ec586025ef6a7b900ddb6bda3e345ff69f159b05a"
+  },
+  {
+    "file": "treedata-book-2ed--02_treeio_importing_tree.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/02_treeio_importing_tree.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/02_treeio_importing_tree.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "2ca5de1bfff1f345e4053600762836944b8e4da2ff00e792bbcf74cec273f1b8"
+  },
+  {
+    "file": "treedata-book-2ed--03_tidytree.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/03_tidytree.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/03_tidytree.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "90e69c342a95c86b252ac4e2136971275435117e8af8a5e2e03b85b39e9892f2"
+  },
+  {
+    "file": "treedata-book-2ed--04_treeio_exporting_tree.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/04_treeio_exporting_tree.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/04_treeio_exporting_tree.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "7cba69c3e6dfbca706fc6d13917dc248683c9855f4f4f659a21880b3e9975000"
+  },
+  {
+    "file": "treedata-book-2ed--05_ggtree_layouts.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/05_ggtree_layouts.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/05_ggtree_layouts.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "0188e5cdcc2a3d234611b2940aec0776809dc5a9afe8dabb380cbe8b9c5855cf"
+  },
+  {
+    "file": "treedata-book-2ed--06_ggtree_aesthetics.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/06_ggtree_aesthetics.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/06_ggtree_aesthetics.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "562f6d4a800d6369bc259be5afb6c2dbb3ddeb044e6fc5dd5f7aa36dfe6f254e"
+  },
+  {
+    "file": "treedata-book-2ed--07_ggtree_tree_objects.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/07_ggtree_tree_objects.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/07_ggtree_tree_objects.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "ac5dace8383306968797933ccbf8552aea95336fa034c09c8252f89a1a8e1688"
+  },
+  {
+    "file": "treedata-book-2ed--08_ggtree_annotation.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/08_ggtree_annotation.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/08_ggtree_annotation.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "3b954aaad54b1134d93d3a12e9e47b53dc27e23761b2fe79fe5556fd53e76958"
+  },
+  {
+    "file": "treedata-book-2ed--09_ggtree_manipulation.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/09_ggtree_manipulation.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/09_ggtree_manipulation.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "a7fb1b50fbf69709ee3db2e36841f37ee4cab63c6e2f9a26dfdcfee1fdd249b9"
+  },
+  {
+    "file": "treedata-book-2ed--10_ggtree_tree_with_data.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/10_ggtree_tree_with_data.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/10_ggtree_tree_with_data.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "7af5327726bba5d65a3fe36fcee698421e206dfc2db46c567bfe0978de5207d0"
+  },
+  {
+    "file": "treedata-book-2ed--11_ggtree_with_silhouette.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/11_ggtree_with_silhouette.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/11_ggtree_with_silhouette.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "82893adc69653ba7c7ccbb2aba0b922eae5aa642d1235e9bf3fbd543df72f6be"
+  },
+  {
+    "file": "treedata-book-2ed--12_interactive_ggtree.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/12_interactive_ggtree.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/12_interactive_ggtree.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "7cd5cf4b14ce044df09ee3fed941927df2f1ef8de6b0c27bc659ca237f73cad0"
+  },
+  {
+    "file": "treedata-book-2ed--13_ggtree_exts.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/13_ggtree_exts.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/13_ggtree_exts.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "1a903f7ed3a3f0b2de7b0116cef77a6daa84a869353b7e68853e32d7ea4c6573"
+  },
+  {
+    "file": "treedata-book-2ed--14_ggtree_exts-others.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/14_ggtree_exts-others.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/14_ggtree_exts-others.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "8a08adb7425fb51733a4eb64ea989b89beebbd9101710aa247beb96dfefcecde"
+  },
+  {
+    "file": "treedata-book-2ed--15_ggtree_utilities.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/15_ggtree_utilities.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/15_ggtree_utilities.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "49126504f6b7da5163754c3ec3acaf0fe211cb05423b32c81e8522b6a6b7a36d"
+  },
+  {
+    "file": "treedata-book-2ed--16_ggtree_gallery.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/16_ggtree_gallery.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/16_ggtree_gallery.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "f4d94a0acf44df25cd11af15e27c4ccb015d81153f12af60a7757a08e6e1b0c4"
+  },
+  {
+    "file": "treedata-book-2ed--A-app-faq.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/A-app-faq.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/A-app-faq.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "dadd350cbb7d5e738ad711f0f5ce89875dfb363e8d0fc695244eead45b6bbd06"
+  },
+  {
+    "file": "treedata-book-2ed--A-app-fig-tab.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/A-app-fig-tab.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/A-app-fig-tab.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "076769b2fba0d33e4ae8ce0cbe511960d234f7f78c46a6f87244a57fecdd0da2"
+  },
+  {
+    "file": "treedata-book-2ed--A-app-tools.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/A-app-tools.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/A-app-tools.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "32c50fb2a1d710fcd07f511ecc97d6cac5eedb2aa0fdfc81bed7853225a25261"
+  },
+  {
+    "file": "treedata-book-2ed--B-references.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/B-references.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/B-references.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "5ecafc5b9c62af0972a9eb6648acea61c87173b38e3e3fd4fdad48dddd4a0f16"
+  },
+  {
+    "file": "treedata-book-2ed--Introduction.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/Introduction.Rmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/Introduction.Rmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "337f4dda266eb7247ccb9876084449e66881310c5207d86d4f3dd29e324fc5de"
+  },
+  {
+    "file": "treedata-book-2ed--_bookdown.yml",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/_bookdown.yml",
+    "kind": "book",
+    "target": "treedata-book-2ed/_bookdown.yml",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "76808aeca2987aa5af9b5ab262dd33fed0d90c3682994990b330fb895ea31ff7"
+  },
+  {
+    "file": "treedata-book-2ed--_quarto.yml",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/_quarto.yml",
+    "kind": "book",
+    "target": "treedata-book-2ed/_quarto.yml",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "3497338e25791e437f2a7548aff9f187d90cacf73d91b5b1a8eb4558d9c38b47"
+  },
+  {
+    "file": "treedata-book-2ed--ggtree-comicR.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/ggtree-comicR.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/ggtree-comicR.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "417af1d6ab5b64124b4b412a10405b6d359313f6e166a2aab716a8a972905e72"
+  },
+  {
+    "file": "treedata-book-2ed--ggtree-identity.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/ggtree-identity.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/ggtree-identity.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "ad92ad90851daf11ed68eaa8683d07f88ca97665bad72535d69e319ccc1a887e"
+  },
+  {
+    "file": "treedata-book-2ed--ggtree-plotly.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/ggtree-plotly.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/ggtree-plotly.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "62f0d175709da00bf466327281923091ba39bb4193ff899a50ee968622ffb93d"
+  },
+  {
+    "file": "treedata-book-2ed--index.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/index.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/index.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "c8ff3f52148aba4b774a54c6c630d6b57f6b28e8149d79ea7d648b0641672d05"
+  },
+  {
+    "file": "treedata-book-2ed--references.bib",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/references.bib",
+    "kind": "book",
+    "target": "treedata-book-2ed/references.bib",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "eea8ff2e494671e1ac5ec293c02c5b1471172f387c438fdbd06d38e2e6ed62ec"
+  },
+  {
+    "file": "treedata-book-2ed--session-info.qmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/session-info.qmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/session-info.qmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "116395b4c76e5ad6dbbf591b13c2f6241884bff55b71d7ea13fb261ce2a16a28"
+  },
+  {
+    "file": "treedata-book-2ed--software-info.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book-2ed/85356171124de77224de2e9cae5f5e5fc8660cb8/software-info.Rmd",
+    "kind": "book",
+    "target": "treedata-book-2ed/software-info.Rmd",
+    "commit": "85356171124de77224de2e9cae5f5e5fc8660cb8",
+    "sha256": "a4b432f8a31b4ba50a77c69f63d09cbbd7e18e036eafc53da7a4a632f56a8500"
+  },
+  {
+    "file": "treedata-book--00_author.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/00_author.Rmd",
+    "kind": "book",
+    "target": "treedata-book/00_author.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "bafbee2341a1b69d53e36b1d61ed770f69c009d9d938bae12e37ec00fca8e88b"
+  },
+  {
+    "file": "treedata-book--01_treeio_importing_tree.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/01_treeio_importing_tree.Rmd",
+    "kind": "book",
+    "target": "treedata-book/01_treeio_importing_tree.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "ed38b12ad2893b614f6cbb29d2da2c18738cea8871eabfc3f85eda7d22059b66"
+  },
+  {
+    "file": "treedata-book--02_tidytree.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/02_tidytree.Rmd",
+    "kind": "book",
+    "target": "treedata-book/02_tidytree.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "decfc8922255942028a794a541c175b52413366aa63e482699a42095e4fa39d4"
+  },
+  {
+    "file": "treedata-book--03_treeio_exporting_tree.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/03_treeio_exporting_tree.Rmd",
+    "kind": "book",
+    "target": "treedata-book/03_treeio_exporting_tree.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "3f8a625a7583f7755aa81c2a79b77177c90939cde4c4094c2ccd7ee5be22bb45"
+  },
+  {
+    "file": "treedata-book--04_ggtree_visualization.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/04_ggtree_visualization.Rmd",
+    "kind": "book",
+    "target": "treedata-book/04_ggtree_visualization.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "516c4b54458f46fbee0e6f0d19f1a846d09d977303d47324fc19b96d4cc064bb"
+  },
+  {
+    "file": "treedata-book--05_ggtree_annotation.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/05_ggtree_annotation.Rmd",
+    "kind": "book",
+    "target": "treedata-book/05_ggtree_annotation.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "49c6e2b097dfe9e671aa3c2a2abe8b9dcb2d25c5e918a093d8080d4da7dd8a39"
+  },
+  {
+    "file": "treedata-book--06_ggtree_manipulation.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/06_ggtree_manipulation.Rmd",
+    "kind": "book",
+    "target": "treedata-book/06_ggtree_manipulation.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "d52d3d00e03b62b7133f5dbf45455531732e3d4a46714023473e34586d71bd00"
+  },
+  {
+    "file": "treedata-book--07_ggtree_tree_with_data.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/07_ggtree_tree_with_data.Rmd",
+    "kind": "book",
+    "target": "treedata-book/07_ggtree_tree_with_data.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "0dbe63ca1fd03bfa789b26077e9e9eda97d0e50c5b7d73bf56b57deddfed7bb4"
+  },
+  {
+    "file": "treedata-book--08_ggtree_with_silhouette.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/08_ggtree_with_silhouette.Rmd",
+    "kind": "book",
+    "target": "treedata-book/08_ggtree_with_silhouette.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "a7669de84e7a8bdbabc453bd224509bee6cf224b6aaef5e1f94c08abf274a129"
+  },
+  {
+    "file": "treedata-book--09_ggtree_tree_objects.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/09_ggtree_tree_objects.Rmd",
+    "kind": "book",
+    "target": "treedata-book/09_ggtree_tree_objects.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "3af5f207f9eb7e73f80fdeb29ef8d403cd75a8ad578d88fa625ef7b0b23ec492"
+  },
+  {
+    "file": "treedata-book--10_ggtree_exts.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/10_ggtree_exts.Rmd",
+    "kind": "book",
+    "target": "treedata-book/10_ggtree_exts.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "f539a7a3696be60c1999692a0bc5ee721e8846280b8f1c9365e29600071adf24"
+  },
+  {
+    "file": "treedata-book--11_ggtree_exts-others.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/11_ggtree_exts-others.Rmd",
+    "kind": "book",
+    "target": "treedata-book/11_ggtree_exts-others.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "41fc5fa0123e87575f5b27bfbd0c3d571df8c1c760ce92a0489a0fa5725ef557"
+  },
+  {
+    "file": "treedata-book--12_ggtree_utilities.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/12_ggtree_utilities.Rmd",
+    "kind": "book",
+    "target": "treedata-book/12_ggtree_utilities.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "f0c7e2d87aa40339e20ae578b3b9901c925b56ceb58bbfcd886d0803de5905cf"
+  },
+  {
+    "file": "treedata-book--13_ggtree_gallery.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/13_ggtree_gallery.Rmd",
+    "kind": "book",
+    "target": "treedata-book/13_ggtree_gallery.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "289756ddd02bee9d9eb607d5b346bfb7b3309c58a2e2b19c579e44ca8aff5f0c"
+  },
+  {
+    "file": "treedata-book--A-app-faq.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/A-app-faq.Rmd",
+    "kind": "book",
+    "target": "treedata-book/A-app-faq.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "4d7fde57abf55be8cce90eee7500487dbf252f24255c27a3253aec962ad6b9db"
+  },
+  {
+    "file": "treedata-book--A-app-fig-tab.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/A-app-fig-tab.Rmd",
+    "kind": "book",
+    "target": "treedata-book/A-app-fig-tab.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "a1776dd88f7720f9861081852299a80719ff0b0b6847d7b03c95e6df6fc65506"
+  },
+  {
+    "file": "treedata-book--A-app-tools.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/A-app-tools.Rmd",
+    "kind": "book",
+    "target": "treedata-book/A-app-tools.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "9654ea703717376f679fbd0f74bbab94b1599a38239f9e78e960c213f5f891b9"
+  },
+  {
+    "file": "treedata-book--B-references.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/B-references.Rmd",
+    "kind": "book",
+    "target": "treedata-book/B-references.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "5ecafc5b9c62af0972a9eb6648acea61c87173b38e3e3fd4fdad48dddd4a0f16"
+  },
+  {
+    "file": "treedata-book--Introduction.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/Introduction.Rmd",
+    "kind": "book",
+    "target": "treedata-book/Introduction.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "337f4dda266eb7247ccb9876084449e66881310c5207d86d4f3dd29e324fc5de"
+  },
+  {
+    "file": "treedata-book--_bookdown.yml",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/_bookdown.yml",
+    "kind": "book",
+    "target": "treedata-book/_bookdown.yml",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "780cfcc1e54e41d8c7d78ddb178f767378efef1f8bd880235419254e43d754e6"
+  },
+  {
+    "file": "treedata-book--ggtree-comicR.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/ggtree-comicR.Rmd",
+    "kind": "book",
+    "target": "treedata-book/ggtree-comicR.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "9ddc44e99b29bc5016a8980d5e61136e344e37b57e926ebeb11a5c6312bbee8c"
+  },
+  {
+    "file": "treedata-book--ggtree-identity.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/ggtree-identity.Rmd",
+    "kind": "book",
+    "target": "treedata-book/ggtree-identity.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "9d60582a0bde4209bbf37e04331e44582d7d43effa78a1e7b71b621b0e64cbbb"
+  },
+  {
+    "file": "treedata-book--ggtree-plotly.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/ggtree-plotly.Rmd",
+    "kind": "book",
+    "target": "treedata-book/ggtree-plotly.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "2d34e54f409b80c12034f5cee7f2d0c532b87c2f2a96fc60923a0683c1c10a7e"
+  },
+  {
+    "file": "treedata-book--index.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/index.Rmd",
+    "kind": "book",
+    "target": "treedata-book/index.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "66751d484faec4c65604f48428009132f9164c095ccc5e48dd8ca8f800e4e89c"
+  },
+  {
+    "file": "treedata-book--references.bib",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/references.bib",
+    "kind": "book",
+    "target": "treedata-book/references.bib",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "eea8ff2e494671e1ac5ec293c02c5b1471172f387c438fdbd06d38e2e6ed62ec"
+  },
+  {
+    "file": "treedata-book--session-info.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/session-info.Rmd",
+    "kind": "book",
+    "target": "treedata-book/session-info.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "3166ddb32bae8597a861cdc1564ddd63373bdd6c2f68fd29247faa3f6ec12e27"
+  },
+  {
+    "file": "treedata-book--software-info.Rmd",
+    "url": "https://raw.githubusercontent.com/YuLab-SMU/treedata-book/1af8f25551105279a2b8b5b1a449eb002936ce9f/software-info.Rmd",
+    "kind": "book",
+    "target": "treedata-book/software-info.Rmd",
+    "commit": "1af8f25551105279a2b8b5b1a449eb002936ce9f",
+    "sha256": "a4b432f8a31b4ba50a77c69f63d09cbbd7e18e036eafc53da7a4a632f56a8500"
+  },
+  {
+    "file": "treeio-61e597eea230e6a51f2bf8d722379a4a5981edbd.tar.gz",
+    "url": "https://codeload.github.com/YuLab-SMU/treeio/tar.gz/61e597eea230e6a51f2bf8d722379a4a5981edbd",
+    "kind": "upstream",
+    "target": "treeio",
+    "commit": "61e597eea230e6a51f2bf8d722379a4a5981edbd",
+    "sha256": "729a0a5c84aae264b879ebb22e659c6d47588f276092d8e3d5dbad507f705a0d"
+  },
+  {
+    "file": "treelayout-56419a7ef69515ddc0dca49ef06cbed30d0344c1.tar.gz",
+    "url": "https://codeload.github.com/YuLab-SMU/treelayout/tar.gz/56419a7ef69515ddc0dca49ef06cbed30d0344c1",
+    "kind": "upstream",
+    "target": "treelayout",
+    "commit": "56419a7ef69515ddc0dca49ef06cbed30d0344c1",
+    "sha256": "4ca8c66fc566cb6199100666bfebab9d65241e150075196577a95a9114c1f693"
+  },
+  {
+    "file": "ggtree_4.0.5.tar.gz",
+    "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/ggtree_4.0.5.tar.gz",
+    "fallback": "https://bioconductor.org/packages/3.22/bioc/src/contrib/Archive/ggtree/ggtree_4.0.5.tar.gz",
+    "kind": "release",
+    "target": "ggtree",
+    "sha256": "705151d7e2a33873f9f77cb46cb84474dd7f031095f1583c6eb9965107c33071"
+  },
+  {
+    "file": "treeio_1.34.0.tar.gz",
+    "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/treeio_1.34.0.tar.gz",
+    "fallback": "https://bioconductor.org/packages/3.22/bioc/src/contrib/Archive/treeio/treeio_1.34.0.tar.gz",
+    "kind": "release",
+    "target": "treeio",
+    "sha256": "173396db5925935ed676d4ee3ac900186353f454d8794df3ad2c09677f60a8c2"
+  },
+  {
+    "file": "ggtreeExtra_1.20.1.tar.gz",
+    "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/ggtreeExtra_1.20.1.tar.gz",
+    "fallback": "https://bioconductor.org/packages/3.22/bioc/src/contrib/Archive/ggtreeExtra/ggtreeExtra_1.20.1.tar.gz",
+    "kind": "release",
+    "target": "ggtreeExtra",
+    "sha256": "a74956aa52b9ef88d1d041e49352dda4f01e8b408a8ef9bc2804b465b0800d0f"
+  },
+  {
+    "file": "ggtreeSpace_1.6.0.tar.gz",
+    "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/ggtreeSpace_1.6.0.tar.gz",
+    "fallback": "https://bioconductor.org/packages/3.22/bioc/src/contrib/Archive/ggtreeSpace/ggtreeSpace_1.6.0.tar.gz",
+    "kind": "release",
+    "target": "ggtreeSpace",
+    "sha256": "85b9125f79b94041495829109e17b7fa1497815d40daf408b51f1221ae82c77b"
+  },
+  {
+    "file": "tidytree_0.5.0.tar.gz",
+    "url": "https://cran.r-project.org/src/contrib/tidytree_0.5.0.tar.gz",
+    "fallback": "https://cran.r-project.org/src/contrib/Archive/tidytree/tidytree_0.5.0.tar.gz",
+    "kind": "release",
+    "target": "tidytree",
+    "sha256": "d06cf8ce09a9d3253863a3ab1f32b651525651a0feb3921b294d989dac355da5"
+  },
+  {
+    "file": "aplot_0.3.2.tar.gz",
+    "url": "https://cran.r-project.org/src/contrib/aplot_0.3.2.tar.gz",
+    "fallback": "https://cran.r-project.org/src/contrib/Archive/aplot/aplot_0.3.2.tar.gz",
+    "kind": "release",
+    "target": "aplot",
+    "sha256": "2fc403f58ac208c8992cec58ecccdc7071401569e8a08494dcf497a9045935a7"
+  }
+]

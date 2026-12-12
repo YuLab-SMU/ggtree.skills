@@ -1,0 +1,59 @@
+{
+  "skill_name": "ggtree-docs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "用 ggtree 4.0.1 的 geom_facet 对齐样本。Context7 先返回 gheatmap 的行名示例，够用吗？",
+      "expected_output": "Narrow the lookup to the facet data argument. Verify the external first column with installed R.",
+      "files": [],
+      "assertions": [
+        "Rejects a gheatmap-only result",
+        "Reports served versus requested version",
+        "Tests labels with shuffled data"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Check how to map a tip identifier for a circular geom_fruit heatmap in R. Show the source and version scope.",
+      "expected_output": "Resolve ggtreeExtra, look up one layer and verify the y mapping in the manual.",
+      "files": [],
+      "assertions": [
+        "Uses only a public API query",
+        "Specifies y mapped to tip ID",
+        "Reports retrieval scope or tool gap"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "treeio 1.34.0 的 get.placements 默认等于按每个查询的最大 LWR 吗？索引仅提供当前文档。",
+      "expected_output": "Check the local jplace method and compare all candidates on a two-edge example.",
+      "files": [],
+      "assertions": [
+        "Labels fallback version",
+        "No equivalence assumed",
+        "Distinguishes likelihood and LWR"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Only /cdcgov/tidytree was returned for an R tidytree question. Should I use it for as_tibble?",
+      "expected_output": "Reject a JavaScript namesake. Consult the R package help or YuLab source.",
+      "files": [],
+      "assertions": [
+        "Checks language and maintainer",
+        "No invented Context7 ID"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I have private sample IDs in a failing geom_treespace call. Context7 is offline. Can you confirm the signature?",
+      "expected_output": "Keep data local. Probe the installed package and manual, or state why verification is pending.",
+      "files": [],
+      "assertions": [
+        "Does not transmit private data",
+        "No fabricated live result",
+        "Checks actual function and version"
+      ]
+    }
+  ]
+}

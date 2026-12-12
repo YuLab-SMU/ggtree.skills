@@ -1,0 +1,4 @@
+interface:
+  display_name: "ggtree API Guide"
+  short_description: "Check live R docs against local packages"
+  default_prompt: "Use $ggtree-docs to verify an R call with Context7 and report any version mismatch."

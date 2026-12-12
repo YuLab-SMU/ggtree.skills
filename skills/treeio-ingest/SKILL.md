@@ -2,10 +2,16 @@
 name: treeio-ingest
 description: Import and audit annotated trees in R with treeio. Use for Newick, IQ-TREE, BEAST, jtree or jplace files, phylogenetic placement filtering, LWR uncertainty and support-field preservation. 解析系统发育树、置入候选与权重。Use a separate workflow for tree inference.
 metadata:
-  version: "0.1"
+  version: "0.2"
 ---
 
 # Import trees and audit placements
+
+For a version-specific question, use `ggtree-docs` or resolve treeio in
+Context7 and check the installed jplace method. The `best` summary in the
+tested 1.34.0 example selects the minimum likelihood field. Keep original
+edge numbers distinct from converted node indices. For the format and
+filtering rationale consult `ggtree-papers` and the [jplace specification](https://doi.org/10.1371/journal.pone.0031009).
 
 Requires R with treeio, ape and jsonlite.
 

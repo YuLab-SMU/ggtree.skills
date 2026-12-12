@@ -1,0 +1,17 @@
+snapshot,package,version,R_files,Rd_topics,vignettes,test_R_files,files
+release,aplot,0.3.2,13,13,0,6,36
+release,ggtree,4.0.5,58,104,1,7,178
+release,ggtreeExtra,1.20.1,18,14,1,2,42
+release,ggtreeSpace,1.6.0,7,8,1,4,26
+release,tidytree,0.5.0,39,32,0,11,87
+release,treeio,1.34.0,43,46,1,16,113
+upstream,aplot,0.3.2,13,13,0,6,42
+upstream,ggtree,4.5.1.008,57,97,1,26,197
+upstream,ggtreeDendro,1.17.1.009,9,7,1,2,25
+upstream,ggtreeExtra,1.23.1,18,14,1,2,45
+upstream,ggtreeSpace,1.11.0,7,9,1,4,25
+upstream,tidytree,0.5.0,39,32,0,11,93
+upstream,treeio,1.39.1,43,47,1,22,127
+upstream,treelayout,0.1.2,8,13,0,17,42
+book,treedata-book,1af8f2555110,0,0,0,0,27
+book,treedata-book-2ed,85356171124d,0,0,0,0,31

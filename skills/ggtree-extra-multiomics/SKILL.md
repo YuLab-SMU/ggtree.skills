@@ -2,10 +2,16 @@
 name: ggtree-extra-multiomics
 description: Align numeric sample tracks to a phylogenetic tree in rectangular or circular R graphics with ggtree and ggtreeExtra. Use for geom_fruit rings, sample heatmaps, missing taxa, and tip-to-layer audits. 环形或矩形多组学树图与样本错位校验。
 metadata:
-  version: "0.1"
+  version: "0.2"
 ---
 
 # Match external measurements to tips
+
+For an API question, use `ggtree-docs` or check the exact function via
+Context7 and local R. Choose by input structure. In `geom_fruit`, map the tip
+key to `y`. In `geom_facet`, place the key first. In `gheatmap`, check matrix
+row names. These conventions are not interchangeable. For direct annotation
+versus an aligned distribution, see `ggtree-papers` and [Yu et al., Fig. 1](https://doi.org/10.1093/molbev/msy194).
 
 Requires R with ggtree, ggtreeExtra, ggplot2, ape and ragg.
 
