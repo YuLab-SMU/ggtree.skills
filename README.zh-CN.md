@@ -2,7 +2,7 @@
 
 [English](README.md) · 中文
 
-这个开发仓库提供六个 Agent Skills 和两个 MCP 接入方式，用于检查树图的样本对应关系、置入不确定性与空间坐标。绘图与计算示例使用合成数据，尚无正式 Release。
+这个开发仓库提供七个 Agent Skills 和两个 MCP 接入方式，用于检查树图的样本对应关系、置入不确定性与空间坐标。绘图与计算示例使用合成数据，尚无正式 Release。
 
 **合成示例**　[矩形图](examples/results/rectangular/tree.png) · [环形图](examples/results/placements/tree.png) · [置入输入](examples/placements.json) · [空间合成网格](examples/results/overlay.png) · [等行数错配回执](examples/results/mismatch-error.json)
 
@@ -15,6 +15,7 @@
 | 查当前 API、排查版本差异 | [ggtree-docs](skills/ggtree-docs/SKILL.md) | Context7 来源、实际返回版本、本机 R 核验 |
 | 核对论文方法、图表及结论 | [ggtree-papers](skills/ggtree-papers/SKILL.md) | DOI、章节或图号、证据范围 |
 | 导入带注释的树和置入结果 | [treeio-ingest](skills/treeio-ingest/SKILL.md) | 来源、原对象、候选边、筛选损失与权重 |
+| 叶节点属性与重复观测 | [ggtree-annotate](skills/ggtree-annotate/SKILL.md) | 分类映射、分面位置、重载后恢复的原始值 |
 | 矩形或环形多轨对齐 | [ggtree-extra-multiomics](skills/ggtree-extra-multiomics/SKILL.md) | 双向覆盖率、布局坐标、色块核验 |
 | 在已配准图像上叠加独立克隆树 | [ggtreespace-pathology](skills/ggtreespace-pathology/SKILL.md) | 坐标变换、观测点与估计点分列 |
 | 核对图注中的生物学推断 | [ggtree-method-review](skills/ggtree-method-review/SKILL.md) | 可支持结论、暂缓主张、补证要求 |
@@ -48,6 +49,14 @@ Rscript --vanilla R/run.R examples/placements.json
 运行 `Rscript --vanilla R/run.R examples/mismatch.json` 会按预期报错退出。该表和树各有六项，缺 D、多 X，匹配 5/6，不生成图。
 
 默认在 `evidence/run-*/` 生成产物。用环境变量 `GGTREE_OUT` 设置专用、可写的输出根目录。每次运行新建目录。示例为合成数据，0.8 是演示阈值。输入是共用量纲的数值轨道，程序不会自动标准化。两个示例树不同，环形图展示的是参考树，置入查询的候选边及筛选结果在账单中，未把查询画成新增叶。
+
+## 从图上坐标找回原值
+
+![8 个叶节点与 18 次观测的合成示例](examples/results/traits.png)
+
+运行 `Rscript --vanilla R/annotation-example.R`。左图按叶节点的类别着色，右图保留每次测量。以 Hazel 第二次测量为例，图上的位置为 ln(139)，约 4.93。程序保存并重新载入 RDS，通过 `facet_data` 取回 139 mg，与原始表逐项核对。它同时输出 PNG、恢复后的 CSV 和 R 会话信息。这项工作通过独立 R 技能完成。
+
+[图表导读](skills/ggtree-papers/references/panels.md)列出论文图号及补充表位置。[环形图层复用实验](benchmark/PROTOCOL.md)记录了两组版本中重用图层导致的径向重合。
 
 ## MCP 接入
 

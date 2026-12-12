@@ -1,0 +1,4 @@
+interface:
+  display_name: "ggtree Tip Annotations"
+  short_description: "Attach tip traits and audit aligned panel data"
+  default_prompt: "Use $ggtree-annotate to match tip traits, plot repeated measurements and recover the original panel values."

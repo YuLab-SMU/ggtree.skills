@@ -6,7 +6,7 @@ description: Find and explain ggtree-family methods, figures and citations. Use 
 # Read the evidence behind a tree figure
 
 Start with the [reading index](references/index.md). Select a claim and open
-only the relevant topic. The notes summarize selected passages. They do not
+only the relevant topic. For panel questions use the [figure guide](references/panels.md). The notes summarize selected passages. They do not
 reproduce the papers or establish complete supplementary coverage.
 
 1. Identify the paper by DOI and locate the section, table or figure. If the

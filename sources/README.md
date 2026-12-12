@@ -32,7 +32,7 @@ python3 sources/corpus.py live treedata-book-2ed 10_ggtree_tree_with_data.qmd
 
 The [selection criteria](intent.yml) describe a targeted methods collection.
 The [DOI register](papers.csv) records the access available at review time.
-Seven papers had local full text, including two PDFs. The treeio and Current
+Seven papers had local full text, four with article PDFs. The treeio and Current
 Protocols articles were limited to their abstracts. Selected passages were
 checked. The collection is incomplete for figures and supplements.
 
@@ -46,6 +46,30 @@ python3 sources/papers.py fetch
 python3 sources/papers.py status
 rg -in -m 3 --max-columns 200 --max-columns-preview 'highest LWR' sources/raw/library/data/fulltext
 ```
+
+## Check an original figure or table
+
+The [panel guide](../skills/ggtree-papers/references/panels.md) locates
+specific figures, supplement pages and worksheet ranges. The optional
+[attachment list](attachments.csv) pins 12 files for three papers from the
+[PMC open archive](https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/).
+Use Python 3.10+ and curl to download these files under
+`sources/raw/library/supplements/`. Existing files must match SHA-256.
+
+```sh
+python3 sources/supplements.py fetch
+python3 sources/supplements.py verify
+python3 sources/supplements.py summarize
+```
+
+Verification and summarization work offline after fetching. The script reads
+the [Chen et al. workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC11865327.1/IMT2-4-e269-s001.xlsx)
+as XML. It checks 160 rows, complete replicate IDs, positive timing and memory
+measurements and the dataset count on the second sheet. The
+[16 medians per metric](placement-summary.csv) summarize measurements
+published by the authors. For 100,000 tips and 1,000,000 placement rows,
+the medians were 325.649 seconds and 603.650 MiB. These values do not
+measure this repository's renderer or MCP service.
 
 ## Reproduce a version comparison
 
@@ -78,6 +102,8 @@ The published material can be used without the local reference collection.
 | Evidence | Question to test | Reproduction |
 | --- | --- | --- |
 | [Mapping and panels](../skills/ggtree-papers/references/annotation.md) | Do three row permutations keep all score-to-tip matches? | [tests/docs.R](../tests/docs.R) |
+| [Figure 1E–F](../skills/ggtree-papers/references/panels.md) | Are log coordinates and original values both correct after reopening the plot? | [tests/annotation.R](../tests/annotation.R) |
+| [Layer reuse](../benchmark/fruit-check.csv) | Can two intended rings collapse onto each other? | [fruit-check.R](../benchmark/fruit-check.R) |
 | [Outer layers](../skills/ggtree-extra-multiomics/SKILL.md) | Can replacing one tip escape the coverage check? | [tests/contract.R](../tests/contract.R) |
 | [Placement filtering](../skills/ggtree-papers/references/placement.md) | Do two different selection rules keep the same edge? | [treeio-check.R](../benchmark/treeio-check.R) and [observed values](../benchmark/treeio-check.csv) |
 | [Spatial coordinates](../skills/ggtree-papers/references/space.md) | Are shuffled input positions mapped to the same tips? | [tests/space.R](../tests/space.R) |

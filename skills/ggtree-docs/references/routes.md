@@ -15,6 +15,17 @@ also lacked a verified R match. Check [tidytree](https://github.com/YuLab-SMU/ti
 [aplot](https://github.com/YuLab-SMU/aplot) or the [book source](https://github.com/YuLab-SMU/treedata-book-2ed)
 directly when resolution fails. Do not invent an ID from the GitHub URL.
 
+## Additional checks on 2026-12-12
+
+- For `facet_data` in ggtree 4.0.1, Context7 served current material about
+  panel joins. Inspect the [extraction method](https://github.com/YuLab-SMU/ggtree/blob/6a73ebde0862848d2468b67259ac8ccda0d2b5ee/R/facet_plot.R#L60-L82)
+  and compare the recovered columns with the input, including units. Probe
+  the attachment operator with `Rscript --vanilla scripts/probe.R ggtree '%<+%'`.
+- For `geom_fruit_list` in ggtreeExtra 1.20.0, the tool returned a current
+  multi-layer example. The [implementation](https://github.com/YuLab-SMU/ggtreeExtra/blob/b353b67109d84f344f63b5607567357a5c1a58e2/R/method-ggplot-add.R#L138-L165)
+  updates positions for a shared ring. Rebuild layers independently before
+  comparing a shared ring with separate rings.
+
 ## Worked check
 
 For `geom_facet` under ggtree 4.0.1, the external data had B, C, A in its first

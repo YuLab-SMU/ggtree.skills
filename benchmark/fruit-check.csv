@@ -1,0 +1,7 @@
+"ggtree","ggtreeExtra","ggplot2","design","tile_min","tile_max","point_min","point_max","same_coordinates"
+"4.0.1","1.20.0","4.0.3.9000","overlay",3.18,3.78,3.18,3.78,TRUE
+"4.0.1","1.20.0","4.0.3.9000","separate_reused",3.18,3.78,3.18,3.78,TRUE
+"4.0.1","1.20.0","4.0.3.9000","separate_fresh",3.18,3.78,3.96,4.56,FALSE
+"4.0.5","1.20.1","4.0.5","overlay",3.18,3.78,3.18,3.78,TRUE
+"4.0.5","1.20.1","4.0.5","separate_reused",3.18,3.78,3.18,3.78,TRUE
+"4.0.5","1.20.1","4.0.5","separate_fresh",3.18,3.78,3.96,4.56,FALSE

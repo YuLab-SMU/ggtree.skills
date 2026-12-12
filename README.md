@@ -2,7 +2,7 @@
 
 [中文使用说明](README.zh-CN.md) · [Skills](skills/) · [Example inputs](examples/) · [Evaluation protocol](benchmark/PROTOCOL.md)
 
-Six Agent Skills and an experimental Model Context Protocol (MCP) server for working with phylogenetic trees in R. The tools check sample IDs, verify the alignment of external tracks, and report uncertainty in phylogenetic placements.
+Seven Agent Skills and an experimental Model Context Protocol (MCP) server for working with phylogenetic trees in R. The tools check sample IDs, verify the alignment of external tracks, and report uncertainty in phylogenetic placements.
 
 A tree and a measurement table can both have six entries and still disagree. In the [mismatch example](examples/mismatch.json), the table contains X instead of D. The renderer reports both IDs, returns a nonzero exit status and produces no figure. [See the error report](examples/results/mismatch-error.json).
 
@@ -18,6 +18,7 @@ A tree and a measurement table can both have six entries and still disagree. In 
 | [ggtree-docs](skills/ggtree-docs/SKILL.md) | Verify a function or error with current Context7 documentation and the installed R version. |
 | [ggtree-papers](skills/ggtree-papers/SKILL.md) | Trace a methods claim to a paper, panel or book chapter. |
 | [treeio-ingest](skills/treeio-ingest/SKILL.md) | Read annotated trees, inspect jplace candidates and report filtering decisions. |
+| [ggtree-annotate](skills/ggtree-annotate/SKILL.md) | Attach one category per tip, align repeated observations and recover original panel values from a saved plot. |
 | [ggtree-extra-multiomics](skills/ggtree-extra-multiomics/SKILL.md) | Match measurements to tips and check row or angular spacing, including the circular seam. |
 | [ggtreespace-pathology](skills/ggtreespace-pathology/SKILL.md) | Overlay an independently supplied clone tree on a registered image. Separate observed locations from estimated internal positions. [Synthetic grid example](examples/results/overlay.png). |
 | [ggtree-method-review](skills/ggtree-method-review/SKILL.md) | Review claims about rooting, branch lengths, lineage and uncertainty in a figure or caption. |
@@ -69,9 +70,26 @@ Read the status before using a figure. A `review` result requires disclosure of 
 
 The renderer accepts a restricted Newick or jplace v3 input with explicit branch lengths, 3–512 tips and 1–6 numeric tracks in comparable units. It cannot detect every upstream mislabelling. The spatial workflow assumes verified registration and an independent tree. Lines between nodes do not establish migration.
 
+## Check what a plot preserves
+
+![Eight annotated tips with 18 observations in an aligned panel](examples/results/traits.png)
+
+The [annotation example](R/annotation-example.R) draws a point for each visit.
+The right panel places Hazel's second measurement at ln(139), about 4.93.
+The recovered table should contain 139 mg. Run the following command to save
+the PNG, R object, recovered CSV and session information in a fresh directory.
+
+```sh
+Rscript --vanilla R/annotation-example.R
+```
+
+See the [figure and supplement guide](skills/ggtree-papers/references/panels.md)
+for the original panel, and the [ring comparison](benchmark/fruit-check.csv)
+for a separate case where reusing layers can make two tracks coincide.
+
 ## Run the MCP server
 
-Both implementations expose `render_tree(request_json)`. Pass the contents of an example JSON file as a string. The client and server need access to the same evidence directory. The server currently covers reference-tree rendering and placement audits. Spatial overlays and methods review are separate skills.
+Both implementations expose `render_tree(request_json)`. Pass the contents of an example JSON file as a string. The client and server need access to the same evidence directory. The server currently covers reference-tree rendering and placement audits. Repeated-observation panels, spatial overlays and methods review are separate skills.
 
 - **R over stdio** — Install mcptools and ellmer, then run `Rscript --vanilla mcp/local.R`. To opt into a trusted interactive R session, run `mcptools::mcp_session()` there and start the server with `--active`. Verify which session is selected.
 - **FastMCP and rpy2** — In a Python 3.12 environment with R available, run `python -m pip install -r mcp/requirements.txt`, then `python mcp/server.py`. Add `--http` for a loopback endpoint at `http://127.0.0.1:8000/mcp`.

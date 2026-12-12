@@ -66,6 +66,17 @@
         "No equal-row claim for unrooted layout",
         "No unrequested rerooting"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "I created an overlay with geom_fruit_list, then used the same layers for separate rings. Both rings seem to coincide. What should I test?",
+      "expected_output": "Create fresh layer objects for the separate plot and compare built radial coordinates by tip and track.",
+      "files": [],
+      "assertions": [
+        "Checks reuse against fresh instances",
+        "Contrasts intended overlay with separate layers",
+        "Records package versions"
+      ]
     }
   ]
 }

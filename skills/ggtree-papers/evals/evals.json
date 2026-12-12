@@ -53,6 +53,37 @@
         "No fabricated cells",
         "Identifies access limitation"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Chen et al. 2025 的图 3A 和图 3B 能共用一条标为 LWR 的图例吗？",
+      "expected_output": "The legends are like_weight_ratio and post_prob, respectively.",
+      "files": [],
+      "assertions": [
+        "Names both panel-specific quantities",
+        "Rejects interchangeable labels"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Which ggtreeExtra supplement table lists geometries and where is the repeated observation distribution example?",
+      "expected_output": "Table S2 on PDF page 5 and Fig. S3 on page 8.",
+      "files": [],
+      "assertions": [
+        "Distinguishes Table S1 from Table S2",
+        "Identifies the distribution panel and page"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "I see 160 records in Chen et al. TableS1. Does this mean their MCP server handled 160 queries?",
+      "expected_output": "The workbook has 16 design combinations with 10 repeated measurements each.",
+      "files": [],
+      "assertions": [
+        "Reports the two experimental factors",
+        "Separates runs from placement rows",
+        "No MCP performance inference"
+      ]
     }
   ]
 }

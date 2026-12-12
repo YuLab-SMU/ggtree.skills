@@ -10,14 +10,15 @@ The original ggtree article appeared online in 2016 and in the 2017 issue.
 | How do direct annotation and aligned panels differ? | [Yu et al. 2018](https://doi.org/10.1093/molbev/msy194), Fig. 1 | Text and caption |
 | How does treeio connect diverse tree outputs? | [Wang et al. 2020](https://doi.org/10.1093/molbev/msz240) | Abstract only |
 | Which roles belong to treeio, tidytree and ggtree? | [Yu 2020](https://doi.org/10.1002/cpbi.96) | Abstract only |
-| How are outer layers aligned? | [Xu et al. 2021](https://doi.org/10.1093/molbev/msab166), Results on Fig. 1A | Article text |
+| How are outer layers aligned? | [Xu et al. 2021](https://doi.org/10.1093/molbev/msab166), Fig. 1 and supplement | Figure, Tables S1–S2 and Figs. S1–S10 |
 | What survives serialization? | [Xu et al. 2022](https://doi.org/10.1002/imt2.56), Fig. 1A–F | PDF page 3 |
 | How does jplace encode candidate rows? | [Matsen et al. 2012](https://doi.org/10.1371/journal.pone.0031009), Methods, Fields and Placements | Article text |
-| How should placement uncertainty be shown? | [Chen et al. 2025](https://doi.org/10.1002/imt2.269), Results on Figs. 2–3 | Article text |
+| How should placement uncertainty be shown? | [Chen et al. 2025](https://doi.org/10.1002/imt2.269), Figs. 2–4 and supplement | Figures, workbook and Fig. S1 |
 | How do separate plots share coordinates? | [Xu et al. 2025](https://doi.org/10.1016/j.xinn.2025.100958), Coordinate alignment and composite rendering | Article text |
 
 ## Choose a synthesis
 
+- [Figure panels, supplement pages and workbook ranges](panels.md)
 - [Tree data, figures, external measurements and serialization](annotation.md)
 - [jplace, filtering rules and uncertainty](placement.md)
 - [Spatial coordinates and the limits of the overlay](space.md)

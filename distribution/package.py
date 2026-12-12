@@ -21,5 +21,6 @@ for host in ("claude","codex"):
     with ZipFile(dest) as z:
         assert not z.testzip() and len([n for n in z.namelist() if n.endswith("/SKILL.md")])==len(skills)
         assert {"skills/ggtree-papers/references/index.md", "skills/ggtree-docs/references/routes.md",
-                "skills/ggtree-docs/scripts/probe.R"} <= set(z.namelist())
+                "skills/ggtree-docs/scripts/probe.R", "skills/ggtree-annotate/scripts/annotate.R",
+                "skills/ggtree-papers/references/panels.md"} <= set(z.namelist())
         print(dest.name,len(z.namelist()),"files")

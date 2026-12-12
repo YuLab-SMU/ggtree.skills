@@ -1,0 +1,78 @@
+{
+  "skill_name": "ggtree-annotate",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "给叶节点按类别着色，右边分面画每次测量。横轴取自然对数，测量单位 mg。保存后验证 Hazel 第二次测量。",
+      "expected_output": "8 tips and 18 observations. Hazel v2 is 139 mg and the plotted x is log(139).",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/traits.csv",
+        "evals/files/observations.csv"
+      ],
+      "assertions": [
+        "Uses one trait per tip",
+        "Preserves all 18 observations",
+        "Recovers 139 from saved plot and checks transformed x"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Shuffle the trait rows and the panel independently. Are the three visits for Elm correctly attached?",
+      "expected_output": "Elm stays in Forest with raw values 54, 87 and 121 for v1, v2 and v3.",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/traits.csv",
+        "evals/files/observations.csv"
+      ],
+      "assertions": [
+        "Checks joins by ID",
+        "Verifies Elm's visits individually",
+        "No averaging"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Append an exact copy of the first observation. Draw all visits for each tip.",
+      "expected_output": "Hold the affected panel and report the duplicate key Cedar v2.",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/traits.csv",
+        "evals/files/observations.csv"
+      ],
+      "assertions": [
+        "Identifies the composite key",
+        "Does not deduplicate or average silently"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Set the first measurement to zero. Keep the natural-log transform.",
+      "expected_output": "Report the domain conflict and request a transformation decision.",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/traits.csv",
+        "evals/files/observations.csv"
+      ],
+      "assertions": [
+        "Identifies Cedar v2",
+        "No silent pseudocount or deletion"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Give Cedar a new visit v9 equal in value to its v2. How many rows and coincident points should be reported?",
+      "expected_output": "19 rows with one additional coincident point. Keep both visits.",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/traits.csv",
+        "evals/files/observations.csv"
+      ],
+      "assertions": [
+        "Retains different visit IDs",
+        "Reports the overlap",
+        "Does not infer count from pixels"
+      ]
+    }
+  ]
+}

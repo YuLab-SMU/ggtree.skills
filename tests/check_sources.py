@@ -46,3 +46,19 @@ for doc in docs:
                 assert 1 <= int(start) <= int(end or start) <= len(lines), url
 assert count >= 10
 print(f"Checked {count} source references and {len(dois)} unique article DOIs")
+
+# The DOI-to-object map and published aggregates can be checked without the local corpus.
+import sys
+sys.path.insert(0, str(src.resolve()))
+from supplements import inventory, validate_manifest
+
+assets = inventory()
+validate_manifest(assets)
+panel_doc = Path("skills/ggtree-papers/references/panels.md").read_text()
+keys = set(re.findall(r"https://pmc-oa-opendata.s3.amazonaws.com/([^)]+)",panel_doc))
+assert len(keys) >= 9 and keys <= {entry["object"] for entry in assets}
+with (src / "placement-summary.csv").open() as f:
+    summary = list(csv.DictReader(f))
+assert len({(s["tree_tips"],s["placement_rows"]) for s in summary}) == len(summary) == 16
+assert all(s["replicates"]=="10" for s in summary)
+print("Checked the attachment register and published experimental design")

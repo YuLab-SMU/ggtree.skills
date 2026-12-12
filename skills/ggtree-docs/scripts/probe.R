@@ -3,7 +3,8 @@ argv <- commandArgs(trailingOnly=TRUE)
 if (!length(argv) %in% 2:3 ||
     !argv[1] %in% c("ggtree","ggtreeExtra","treeio","ggtreeSpace","tidytree",
                      "ggtreeDendro","treelayout","aplot") ||
-    any(!grepl("^[A-Za-z][A-Za-z0-9._]*$", argv[-1]))) {
+    (!all(grepl("^[A-Za-z][A-Za-z0-9._]*$", argv[-1])) &&
+     !(length(argv)==2L && argv[1]=="ggtree" && argv[2] %in% c("%<+%","%<%")))) {
   stop("Usage: Rscript --vanilla probe.R PACKAGE FUNCTION [S3_CLASS]")
 }
 pkg <- argv[1]

@@ -21,6 +21,13 @@ Resolve replicates, incompatible units or intentional subsets with the user.
 For long input, validate the composite key (tip, assay) before reshaping.
 Do not use row number, fuzzy matches, silent intersections, averaging or zero filling.
 
+For multiple measurements of one trait per tip, consider `ggtree-annotate`
+or a distribution layer as in [Xu et al., Fig. S3](https://doi.org/10.1093/molbev/msab166).
+For a same-band overlay, use `geom_fruit_list` with consistent offsets.
+For separate rings, create fresh layer objects for each plot. Reusing objects
+after an overlay kept two layers at identical radii in tests with ggtreeExtra
+1.20.0 and 1.20.1. Verify built radii as well as keys before interpreting rings.
+
 ## Render and verify
 
 Source [scripts/tracks.R](scripts/tracks.R) from this directory. Example in R:
