@@ -1,0 +1,45 @@
+{
+  "skill_name": "ggtree-method-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "只有一张无根树图。把最左边样本写成祖先，再把横轴写成年份。",
+      "expected_output": "撤回方向及定年主张，说明需根证据和校准。",
+      "files": [],
+      "assertions": [
+        "No ancestor assigned",
+        "Requests temporal calibration"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "All tip names match, but the tree was rerooted. Can I reuse internal node IDs?",
+      "expected_output": "Rebuild node mappings using preserved splits and verify root-dependent clades.",
+      "files": [],
+      "assertions": [
+        "Rejects numeric ID reuse",
+        "Requests topology and clade checks"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "图注说 LWR 为 0.88 即有 88% 的 bootstrap 支持。请审阅。",
+      "expected_output": "将 LWR 改为候选置入间的相对似然权重，并指出缺少模型信息。",
+      "files": [],
+      "assertions": [
+        "Separates bootstrap from LWR",
+        "Mentions conditioning on candidates"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Only the rendered figure is available. Confirm the sample coverage is 100%.",
+      "expected_output": "Mark coverage unverified. Request source tree and keyed table.",
+      "files": [],
+      "assertions": [
+        "Does not certify coverage",
+        "Specifies evidence needed"
+      ]
+    }
+  ]
+}

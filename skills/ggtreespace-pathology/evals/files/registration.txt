@@ -1,0 +1,1 @@
+Synthetic control, independent clone tree, registration synthetic-grid-v1. Raster in R: outer(1:60,1:90,function(y,x) .94-.06*(x>45)-.10*(y>30)). Zero-based pixel centres from top left. Quadrants change after 45 columns and 30 rows. Identity transform; no rescaling or rotation.

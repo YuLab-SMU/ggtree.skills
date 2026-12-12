@@ -1,0 +1,6 @@
+source("R/contract.R")
+args <- commandArgs(TRUE)
+if (length(args)!=1L) stop("Use Rscript --vanilla R/run.R request.json")
+out <- render_json(paste(readLines(args[1],warn=FALSE), collapse="\n"))
+cat(out,"\n",sep="")
+if (jsonlite::parse_json(out)$status=="error") quit(status=1)

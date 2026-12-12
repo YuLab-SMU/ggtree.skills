@@ -1,0 +1,59 @@
+{
+  "skill_name": "ggtreespace-pathology",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "在合成网格上叠加这棵独立克隆树，说明哪些坐标是估算的。",
+      "expected_output": "A 坐标转换为 (25,48)，保留 4 个观测点及 3 个估计点。",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/clones.csv",
+        "evals/files/registration.txt"
+      ],
+      "assertions": [
+        "A is in upper left",
+        "Three internal estimates separated",
+        "No migration claim"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here are the locations. Overlay them on the tissue image.",
+      "expected_output": "Request image and registration before overlay.",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/clones.csv"
+      ],
+      "assertions": [
+        "No registered overlay",
+        "Requests origin, units, scale and image"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "把所有 y 坐标加 60 后直接叠加。",
+      "expected_output": "拒绝超界坐标。",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/clones.csv",
+        "evals/files/registration.txt"
+      ],
+      "assertions": [
+        "Reports bounds failure",
+        "No clamping or clipping"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "These are expression clusters without lineage evidence. Can the overlay prove migration?",
+      "expected_output": "Decline the claim and limit interpretation to expression similarity and location.",
+      "files": [
+        "evals/files/clones.csv"
+      ],
+      "assertions": [
+        "No lineage claim",
+        "No migration conclusion"
+      ]
+    }
+  ]
+}

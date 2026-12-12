@@ -1,0 +1,4 @@
+interface:
+  display_name: "ggtreeExtra • Multi-omics"
+  short_description: "Align numeric tracks with verified tree tips"
+  default_prompt: "Use $ggtree-extra-multiomics to align numeric tracks with verified tree tips."

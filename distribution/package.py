@@ -1,0 +1,21 @@
+"""Build two skills-only local preview ZIPs. Do not include tests, data, or credentials."""
+import json
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+root=Path(__file__).resolve().parents[1]
+for host in ("claude","codex"):
+    info={"name":"ggtree-skills-preview","version":"0.1.0",
+          "description":"Audit annotated trees, sample tracks, placement uncertainty and spatial overlays in R."}
+    if host=="codex":
+        info["skills"]="./skills/"
+    dest=root/"distribution"/(host+"-skills-preview.zip")
+    with ZipFile(dest,"w",compression=ZIP_DEFLATED) as z:
+        z.writestr("."+host+"-plugin/plugin.json",json.dumps(info,indent=2)+"\n")
+        for f in sorted((root/"skills").rglob("*")):
+            if f.is_file() and (f.name=="SKILL.md" or f.parent.name=="scripts" and f.suffix==".R" or
+                                host=="codex" and f.name=="openai.yaml"):
+                z.write(f,f.relative_to(root))
+    with ZipFile(dest) as z:
+        assert not z.testzip() and len([n for n in z.namelist() if n.endswith("/SKILL.md")])==4
+        print(dest.name,len(z.namelist()),"files")

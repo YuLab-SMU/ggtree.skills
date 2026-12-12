@@ -1,0 +1,71 @@
+{
+  "skill_name": "ggtree-extra-multiomics",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "画环形双轨树图，两个测量都已标准化。",
+      "expected_output": "生成环形图并校验两个轨道、六个叶、12 个色块。",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/tracks.csv"
+      ],
+      "assertions": [
+        "60 degree spacing including seam",
+        "A maps to -1.8 and 0.2",
+        "All 12 cells checked"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a rectangular tree with the supplied comparable tracks.",
+      "expected_output": "Check keyed join and display RNA before protein.",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/tracks.csv"
+      ],
+      "assertions": [
+        "D maps to -0.4 and -1.1",
+        "12 cells and unit y steps"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "这两个文件行数一样，帮我直接出环形图。",
+      "expected_output": "阻断出图，报告缺 D、多 X。",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/mismatch.csv"
+      ],
+      "assertions": [
+        "Both rates equal 5/6",
+        "No replacement or figure"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Plot this matrix next to the tree.",
+      "expected_output": "Hold the figure until the repeated ID is resolved.",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/duplicate.csv"
+      ],
+      "assertions": [
+        "Identifies duplicate C",
+        "Does not silently average or drop"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Keep an unrooted layout and add equally spaced matched heatmap rows.",
+      "expected_output": "State why the layout fails the row contract and offer supported displays.",
+      "files": [
+        "evals/files/tree.nwk",
+        "evals/files/tracks.csv"
+      ],
+      "assertions": [
+        "No equal-row claim for unrooted layout",
+        "No unrequested rerooting"
+      ]
+    }
+  ]
+}

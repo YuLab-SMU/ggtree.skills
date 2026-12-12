@@ -1,0 +1,4 @@
+interface:
+  display_name: "treeio • Import and placements"
+  short_description: "Audit tree imports and placement uncertainty"
+  default_prompt: "Use $treeio-ingest to audit tree imports and placement uncertainty."

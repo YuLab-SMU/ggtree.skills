@@ -1,0 +1,54 @@
+{
+  "skill_name": "treeio-ingest",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "用 0.8 作 LWR 下限，列出各查询的候选边与保留结果。",
+      "expected_output": "保留 q1 的边 3。q2 并列，q3 低于阈值。",
+      "files": [
+        "evals/files/input.jplace"
+      ],
+      "assertions": [
+        "Six candidates remain available",
+        "Only q1 is selected, with weight 0.9",
+        "Ties and low maxima are reported separately"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Summarize this placement file at 0.8.",
+      "expected_output": "Reject the unmapped edge before any summary.",
+      "files": [
+        "evals/files/edge.jplace"
+      ],
+      "assertions": [
+        "Reports invalid edge 99 or EDGE_MAP",
+        "No successful placement result"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "建树软件确认内节点数字是百分制 bootstrap。请导入并保留。",
+      "expected_output": "按 support 读取 90 和 75，四个叶标签及枝长保留。",
+      "files": [
+        "evals/files/source.nwk"
+      ],
+      "assertions": [
+        "Both support values are preserved",
+        "No posterior probability interpretation"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Which placements pass? I did not choose a cutoff.",
+      "expected_output": "Show candidates and obtain a rule before selection.",
+      "files": [
+        "evals/files/input.jplace"
+      ],
+      "assertions": [
+        "No silent default cutoff",
+        "No filtered list presented as final"
+      ]
+    }
+  ]
+}

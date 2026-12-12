@@ -1,0 +1,7 @@
+"treeio","query","edge","likelihood","lwr","best","selected"
+"1.34.0","q1",0,-8,0.1,TRUE,FALSE
+"1.34.0","q1",3,-5.8,0.9,FALSE,TRUE
+"1.34.0","q2",1,-7,0.5,TRUE,FALSE
+"1.34.0","q2",4,-7,0.5,TRUE,FALSE
+"1.34.0","q3",2,-4,0.7,FALSE,FALSE
+"1.34.0","q3",5,-4.85,0.3,TRUE,FALSE

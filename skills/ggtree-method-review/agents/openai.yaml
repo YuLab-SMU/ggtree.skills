@@ -1,0 +1,4 @@
+interface:
+  display_name: "ggtree • Methods review"
+  short_description: "Review evidence for phylogenetic figure claims"
+  default_prompt: "Use $ggtree-method-review to review evidence for phylogenetic figure claims."

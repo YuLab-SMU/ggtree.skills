@@ -1,0 +1,4 @@
+interface:
+  display_name: "ggtreeSpace • Spatial overlay"
+  short_description: "Check registration and overlay clone locations"
+  default_prompt: "Use $ggtreespace-pathology to check registration and overlay clone locations."
