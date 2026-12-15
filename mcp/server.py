@@ -18,11 +18,24 @@ async def render_tree(request_json: str) -> dict:
     (records with tip plus numeric columns). For format='jplace', replace tree with a jplace
     v3 object and explicit threshold. Read status, coverage, alignment and lwr. On review,
     disclose every excluded query. Files are relative to the operator's evidence mount."""
+    return await run_worker("render_tree", request_json)
+
+
+@server.tool
+async def audit_fruit_bands(request_json: str) -> dict:
+    """Check two complete discrete ggtreeExtra layers before saving a plot. Pass a JSON string
+    with intent='separate' or 'overlay', tracks=1 to 6 per layer, tip_y=[3 to 512 unique y values],
+    first and second arrays of [x,y] pairs from ggplot_build. Separate requires all first x to
+    precede all second x. Checks centres only. No files, identities or values checked. Stop on error."""
+    return await run_worker("audit_fruit_bands", request_json)
+
+
+async def run_worker(name: str, request_json: str) -> dict:
     if len(request_json.encode()) > 500000:
         raise ToolError("REQUEST_TOO_LARGE")
     async with slots:
         proc = await asyncio.create_subprocess_exec(
-            sys.executable, str(Path(__file__).with_name("worker.py")),
+            sys.executable, str(Path(__file__).with_name("worker.py")), name,
             stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE, cwd=Path(__file__).resolve().parents[1])
         try:

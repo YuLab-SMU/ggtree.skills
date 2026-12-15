@@ -24,6 +24,18 @@ audit_cells <- function(tips, tracks, cells, fill_scale, layout, theta=NULL, tol
   xs <- sort(unique(cells$x))
   if (length(xs) != length(columns) || nrow(cells) != nrow(tips)*length(xs)) stop("CELL_COUNT")
   if (anyNA(cells[,c("x","y","fill")])) stop("CELL_MISSING")
+  if (any(!is.finite(xs))) stop("CELL_MISSING")
+  # Check the built tile edges as well as their centres. Touching edges are valid.
+  if (all(c("xmin","xmax") %in% names(cells))) {
+    if (any(!is.finite(c(cells$xmin,cells$xmax))) ||
+        any(cells$xmin>=cells$x | cells$xmax<=cells$x)) stop("TRACK_BOUNDS")
+    edges <- vapply(xs,function(x) {
+      rows <- cells$x==x
+      c(min(cells$xmin[rows]),max(cells$xmax[rows]))
+    },numeric(2))
+    if (length(xs)>1L && any(edges[2,-length(xs)] - edges[1,-1] > tol*max(abs(xs))))
+      stop("TRACK_OVERLAP")
+  }
   for (i in seq_along(xs)) {
     part <- cells[cells$x == xs[i],,drop=FALSE]
     ix <- match(tips$y, part$y)
@@ -35,7 +47,7 @@ audit_cells <- function(tips, tracks, cells, fill_scale, layout, theta=NULL, tol
   list(status="pass",layout=layout,axis=if(layout=="circular") "angle" else "y",
        step=if(layout=="circular") 360*delta[1]/diff(theta) else delta[1],
        max_gap_deviation=max(abs(delta-delta[1])),checked_cells=nrow(cells),
-       track_order=as.list(columns), tips=tips[order(tips$y),c("label","y")])
+       track_order=as.list(columns), track_centers=as.list(xs), tips=tips[order(tips$y),c("label","y")])
 }
 
 render_tracks <- function(tree, tracks, layout, note="Reference tips only") {
@@ -78,7 +90,9 @@ render_tracks <- function(tree, tracks, layout, note="Reference tips only") {
   b <- ggplot2::ggplot_build(p)
   tips <- as.data.frame(p$data[p$data$isTip,c("label","x","y")])
   if (!coverage_bill(tree$tip.label,tips$label)$ok) stop("TREE_MAPPING")
-  cells <- b$data[[length(b$data)]]
+  tiles <- which(vapply(p$layers,function(l) inherits(l$geom,"GeomTile"),logical(1)))
+  if (length(tiles)!=1L) stop("TILE_LAYER")
+  cells <- b$data[[tiles]]
   audit <- audit_cells(tips,tracks,cells,b$plot$scales$get_scales("fill"),layout,
                        b$layout$panel_params[[1]]$theta.range)
   list(plot=p, alignment=audit, cells=cells)

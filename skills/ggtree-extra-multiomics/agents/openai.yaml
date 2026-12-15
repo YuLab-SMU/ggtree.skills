@@ -1,4 +1,4 @@
 interface:
   display_name: "ggtreeExtra • Multi-omics"
-  short_description: "Align numeric tracks with verified tree tips"
-  default_prompt: "Use $ggtree-extra-multiomics to align numeric tracks with verified tree tips."
+  short_description: "Align tree tracks and detect unintended ring overlap"
+  default_prompt: "Use $ggtree-extra-multiomics to match tracks to tips and check each external layer against the requested ring layout."

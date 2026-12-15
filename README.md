@@ -19,7 +19,7 @@ A tree and a measurement table can both have six entries and still disagree. In 
 | [ggtree-papers](skills/ggtree-papers/SKILL.md) | Trace a methods claim to a paper, panel or book chapter. |
 | [treeio-ingest](skills/treeio-ingest/SKILL.md) | Read annotated trees, inspect jplace candidates and report filtering decisions. |
 | [ggtree-annotate](skills/ggtree-annotate/SKILL.md) | Attach one category per tip, align repeated observations and recover original panel values from a saved plot. |
-| [ggtree-extra-multiomics](skills/ggtree-extra-multiomics/SKILL.md) | Match measurements to tips and check row or angular spacing, including the circular seam. |
+| [ggtree-extra-multiomics](skills/ggtree-extra-multiomics/SKILL.md) | Match measurements to tips, check spacing across the circular seam and detect unintended ring overlap. |
 | [ggtreespace-pathology](skills/ggtreespace-pathology/SKILL.md) | Overlay an independently supplied clone tree on a registered image. Separate observed locations from estimated internal positions. [Synthetic grid example](examples/results/overlay.png). |
 | [ggtree-method-review](skills/ggtree-method-review/SKILL.md) | Review claims about rooting, branch lengths, lineage and uncertainty in a figure or caption. |
 
@@ -84,12 +84,31 @@ Rscript --vanilla R/annotation-example.R
 ```
 
 See the [figure and supplement guide](skills/ggtree-papers/references/panels.md)
-for the original panel, and the [ring comparison](benchmark/fruit-check.csv)
-for a separate case where reusing layers can make two tracks coincide.
+for the original panel.
+
+## Check for unintended ring overlap
+
+![The first two plots look identical, but only the first requested an overlay. Fresh layers place the points farther out.](examples/results/fruit-comparison.png)
+
+The first two plots have identical point centres. Only the first requested an
+overlay. In the middle plot, reusing the layers after `geom_fruit_list()`
+kept the points at 3.18 and 3.78. Fresh layers placed them at 3.96 and 4.56.
+See [the version comparison](benchmark/fruit-check.csv), [issue #36](https://github.com/YuLab-SMU/ggtreeExtra/issues/36)
+and [the proposed fix](https://github.com/YuLab-SMU/ggtreeExtra/pull/37).
+Run `Rscript --vanilla benchmark/fruit-figure.R` for your installed versions.
+The [multi-omics skill](skills/ggtree-extra-multiomics/SKILL.md) shows how to
+check a plot before saving it.
 
 ## Run the MCP server
 
-Both implementations expose `render_tree(request_json)`. Pass the contents of an example JSON file as a string. The client and server need access to the same evidence directory. The server currently covers reference-tree rendering and placement audits. Repeated-observation panels, spatial overlays and methods review are separate skills.
+Both implementations take the contents of an example JSON file as a string.
+
+- `render_tree(request_json)` renders a reference tree, checks tile positions and audits placements. The client and server need access to the same evidence directory.
+- `audit_fruit_bands(request_json)` checks two complete grids of built centres without writing files. Compare [separate rings](examples/bands.json) with [coincident centres](examples/bands-collision.json). The second input raises `BAND_COLLISION` under `separate` and passes under `overlay`. This check cannot establish sample identity, measurement accuracy or visual clearance between marks.
+
+Repeated-observation panels, spatial overlays and methods review are separate skills.
+
+### Start a server
 
 - **R over stdio** — Install mcptools and ellmer, then run `Rscript --vanilla mcp/local.R`. To opt into a trusted interactive R session, run `mcptools::mcp_session()` there and start the server with `--active`. Verify which session is selected.
 - **FastMCP and rpy2** — In a Python 3.12 environment with R available, run `python -m pip install -r mcp/requirements.txt`, then `python mcp/server.py`. Add `--http` for a loopback endpoint at `http://127.0.0.1:8000/mcp`.
@@ -102,6 +121,7 @@ Keep this development server on trusted systems. The HTTP implementation lacks a
 ```sh
 python -m pip install pyyaml
 python tests/check_skills.py
+Rscript --vanilla tests/bands.R
 Rscript --vanilla tests/contract.R
 Rscript --vanilla tests/space.R
 Rscript --vanilla benchmark/pilot.R

@@ -2,6 +2,11 @@
 import sys
 from rpy2 import robjects
 
-robjects.r["source"]("R/contract.R")
-result = robjects.globalenv["render_json"](sys.stdin.read())[0]
+handlers = {
+    "render_tree": ("R/contract.R", "render_json"),
+    "audit_fruit_bands": ("R/bands.R", "audit_bands_json"),
+}
+source, handler = handlers[sys.argv[1]]
+robjects.r["source"](source)
+result = robjects.globalenv[handler](sys.stdin.read())[0]
 sys.stdout.write(result)

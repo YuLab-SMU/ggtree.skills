@@ -28,6 +28,29 @@ def cases(call):
         print(code, flush=True)
 
 
+def band_cases():
+    split = json.loads(Path("examples/bands.json").read_text())
+    collision = json.loads(Path("examples/bands-collision.json").read_text())
+    fixtures = Path("skills/ggtree-extra-multiomics/evals/files")
+    a, b, c, d = [json.loads((fixtures / f"coordinates-{k}.json").read_text()) for k in "abcd"]
+    assert (a, b, c) == (split, collision, dict(collision, intent="overlay"))
+    return [(a, "PASS"), (b, "BAND_COLLISION"), (c, "PASS"), (d, "BAND_TRACK_GRID"),
+            (dict(split, intent="overlay"), "OVERLAY_MISMATCH")]
+
+
+def check_band(text, error, code):
+    assert bool(error) == (code != "PASS"), text
+    bill = json.loads(text[text.index("{"):text.rindex("}") + 1])
+    assert bill["code"] == code and bill["scope"] == "centres_only", bill
+    assert bill["tips"] == 3 and bill["tracks"] == 2 and "artifacts" not in bill
+    if code == "BAND_COLLISION":
+        assert bill["first"] == bill["second"] == [3.18, 3.78]
+    if code == "BAND_TRACK_GRID":
+        assert bill["layer"] == "first" and bill["duplicate_y"] == [2]
+        assert bill["example"] == {"y": 2, "centres": [3.18, 3.18]}
+    print("bands", code, flush=True)
+
+
 def stdio(cmd, env):
     with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           text=True, env=env) as proc:
@@ -50,9 +73,13 @@ def stdio(cmd, env):
                                   clientInfo=dict(name="pilot",version="0.1")))
             rpc("notifications/initialized",{},True)
             tools = rpc("tools/list",{})["tools"]
-            assert "render_tree" in [t["name"] for t in tools], tools
+            assert {"render_tree","audit_fruit_bands"} <= {t["name"] for t in tools}, tools
             cases(lambda req: rpc("tools/call",dict(name="render_tree",
                   arguments=dict(request_json=json.dumps(req)))))
+            for req, code in band_cases():
+                res = rpc("tools/call", dict(name="audit_fruit_bands",
+                            arguments=dict(request_json=json.dumps(req))))
+                check_band(res["content"][0]["text"], res.get("isError"), code)
         finally:
             proc.terminate()
 

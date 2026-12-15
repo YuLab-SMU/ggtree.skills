@@ -1,8 +1,8 @@
 ---
 name: ggtree-extra-multiomics
-description: Align numeric sample tracks to a phylogenetic tree in rectangular or circular R graphics with ggtree and ggtreeExtra. Use for geom_fruit rings, sample heatmaps, missing taxa, and tip-to-layer audits. 环形或矩形多组学树图与样本错位校验。
+description: Align numeric sample tracks to a phylogenetic tree in rectangular or circular R graphics with ggtree and ggtreeExtra. Use for geom_fruit rings, geom_fruit_list overlays, layer reuse, overlapping rings, sample heatmaps, missing taxa, and tip-to-layer audits. 环形或矩形多组学树图、图层复用、环重合与样本错位校验。
 metadata:
-  version: "0.2"
+  version: "0.3"
 ---
 
 # Match external measurements to tips
@@ -13,7 +13,7 @@ key to `y`. In `geom_facet`, place the key first. In `gheatmap`, check matrix
 row names. These conventions are not interchangeable. For direct annotation
 versus an aligned distribution, see `ggtree-papers` and [Yu et al., Fig. 1](https://doi.org/10.1093/molbev/msy194).
 
-Requires R with ggtree, ggtreeExtra, ggplot2, ape and ragg.
+Requires R with ggtree, ggtreeExtra, ggplot2, ape and ragg. Use jsonlite for JSON input or MCP export.
 
 Read the tree and a wide table with character column `tip` first. Preserve leading
 zeros and case. Require one row per tip and numeric columns in comparable units.
@@ -26,11 +26,44 @@ or a distribution layer as in [Xu et al., Fig. S3](https://doi.org/10.1093/molbe
 For a same-band overlay, use `geom_fruit_list` with consistent offsets.
 For separate rings, create fresh layer objects for each plot. Reusing objects
 after an overlay kept two layers at identical radii in tests with ggtreeExtra
-1.20.0 and 1.20.1. Verify built radii as well as keys before interpreting rings.
+1.20.0 and 1.20.1. Check [issue #36](https://github.com/YuLab-SMU/ggtreeExtra/issues/36)
+and [PR #37](https://github.com/YuLab-SMU/ggtreeExtra/pull/37) for the reproducer and proposed fix.
+Record package versions and compare against freshly constructed layers locally.
 
-## Render and verify
+## Check two external layers before saving
 
-Source [scripts/tracks.R](scripts/tracks.R) from this directory. Example in R:
+Agree on the intent first. For separate rings the first layer must be entirely
+inside the second by centre position. On an increasing rectangular x axis, it
+must be to the left. For an intentional overlay, the two grids must coincide.
+Keep the requested intent even if the check fails.
+
+For a single-panel plot `p` with one tile and one point layer, each with two
+discrete tracks per tip, run [scripts/bands.R](scripts/bands.R) from this directory.
+
+```r
+source("scripts/bands.R")
+intent <- "separate"   # use "overlay" for intentional overlap
+bill <- audit_fruit_bands(p, intent, tracks=2)
+print(bill)
+```
+
+- The default order is tile then point. If the plot has other marks of these
+  types or needs another order, inspect `p$layers` and pass `layers=c(i,j)`
+  with the actual one-based indices. Never guess from the last two layers.
+- For MCP, pass `jsonlite::toJSON(band_input(p,intent,2),auto_unbox=TRUE,digits=NA)`
+  as the string `request_json` to `audit_fruit_bands`. Use the same indices if needed.
+  For coordinate JSON alone, call `band_report(jsonlite::read_json("input.json"))`.
+- Require 3–512 distinct tip y positions and 1–6 complete tracks per layer.
+  Exclude jittered, continuous and incomplete layers. Check sample keys,
+  track names, values, mark widths and clipping independently.
+- Stop on any error. Inspect `e$report` on a `fruit_band_error` or the returned
+  error report. `BAND_COLLISION` flags shared centres. `OVERLAY_MISMATCH` flags
+  an unintended shift. A repeated slot can trigger `BAND_TRACK_GRID` even when
+  counts agree. Identify affected coordinates before rebuilding from keyed data.
+
+## Render and verify one heatmap layer
+
+Source [scripts/tracks.R](scripts/tracks.R) from this directory.
 
 ```r
 source("scripts/tracks.R")

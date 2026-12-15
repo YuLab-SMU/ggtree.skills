@@ -77,6 +77,58 @@
         "Contrasts intended overlay with separate layers",
         "Records package versions"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "色块层应在内，点层应在外。检查构建坐标并说明能从这些数据确认什么。",
+      "expected_output": "两层各有六格。内层最外的中心到外层最内的中心相差 0.18。只能确认坐标，仍需另核样本、数值与图形边界。",
+      "files": [
+        "evals/files/coordinates-a.json"
+      ],
+      "assertions": [
+        "Reports the positive centre gap of 0.18 within rounding tolerance",
+        "Accepts the reversed row order in the second grid",
+        "Does not claim to verify sample IDs, values or drawn boundaries"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "The two layers are supposed to occupy separate rings. Can I publish this figure as drawn?",
+      "expected_output": "Stop. The centres coincide at both 3.18 and 3.78 for every tip. Rebuild independent layers and verify again before saving.",
+      "files": [
+        "evals/files/coordinates-b.json"
+      ],
+      "assertions": [
+        "Identifies both coincident radii",
+        "Withholds approval and keeps the separate intent",
+        "Does not infer the cause from coordinates alone"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "这里有意让点落在对应的色块中心。请按原设计核对，两个图层的行序不同。",
+      "expected_output": "按叶坐标和轨道排序后逐格一致。保留叠加意图，仍需独立核对样本和观测值。",
+      "files": [
+        "evals/files/coordinates-c.json"
+      ],
+      "assertions": [
+        "Accepts intentional overlay at both centres",
+        "Checks by tip coordinate despite row permutation",
+        "Does not suggest separating the layers"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Each layer has six entries. Check the grid before I export the two rings.",
+      "expected_output": "Stop. At tip y=2 the first layer duplicates x=3.18 and lacks x=3.78. Repair the keyed grid before plotting.",
+      "files": [
+        "evals/files/coordinates-d.json"
+      ],
+      "assertions": [
+        "Locates the duplicate and missing cell at y=2 in the first layer",
+        "Rejects a count-only check",
+        "Does not invent a replacement measurement"
+      ]
     }
   ]
 }
